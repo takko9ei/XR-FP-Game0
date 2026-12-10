@@ -52,3 +52,11 @@ Players step into an immersive experience within their own physical space, where
 | **Enemy Models** | **SketchFab** | Selected models were sourced from the SketchFab platform. |
 | **Animations** | **Mixamo** | Animation data was utilized from the Mixamo library. |
 | **Custom Development** | **Self-Developed** | Core **modeling (excluding specified assets)**, **shader creation**, and **scripting/code** were completed by myself. |
+
+## 2026-12-10 瘦身
+
+移除了 Photon PUN、Mirror、TextMesh Pro 和 ParrelSync 插件目录、`TutorialInfo` 模板资源，以及 Unity 生成的工程文件。关键代码归档于 `takko9ei/code-archive` 的 `xr/mr-coop-survival`。[归档 PR #4](https://github.com/takko9ei/code-archive/pull/4)
+
+恢复运行时，重新导入 PUN 2.45/2.46 系列（含脚本引用的 PUN Basics 和 Cockpit 示例）及 Mirror。UPM 会按 `Packages/manifest.json` 自动恢复 TextMesh Pro 3.0.6。需要原项目的定制 HUD 和字体时，从归档恢复。将本仓历史提交 `a3352e7` 中 `Assets/Photon/PhotonUnityNetworking/Resources/PhotonServerSettings.asset` 的 `AppIdRealtime` 取回并填入重新导入的 `PhotonServerSettings`。
+
+重新导入网络插件前，`Assets/Scripts/` 中直接引用 Photon 或 Mirror 命名空间的 14 个脚本会出现预期的编译错误。`Launcher.cs` 和 `multi_gamemanager.cs` 含 Photon 教程改编，因许可未核实而留在本仓，未收入归档。
